@@ -1,0 +1,114 @@
+{
+ "frac": {
+  "classes": 4028,
+  "explicit_families": 0,
+  "max_finite_ratios": [
+   "1/6",
+   "1/9",
+   "1/12",
+   "1/24",
+   "0",
+   "0"
+  ],
+  "pair_stabilized": 1,
+  "words": 1023
+ },
+ "mixed": {
+  "classes": 4028,
+  "explicit_families": 0,
+  "max_finite_ratios": [
+   "4/5",
+   "1/2",
+   "3/8",
+   "2/9",
+   "0",
+   "0"
+  ],
+  "pair_stabilized": 2,
+  "words": 1023
+ },
+ "odd": {
+  "classes": 4028,
+  "explicit_families": 24,
+  "max_finite_ratios": [
+   "1/2",
+   "1/3",
+   "1/4",
+   "1/8",
+   "0",
+   "0"
+  ],
+  "pair_stabilized": 1,
+  "words": 1023
+ },
+ "one": {
+  "classes": 60,
+  "explicit_families": 0,
+  "max_finite_ratios": [
+   "0",
+   "0",
+   "0",
+   "0",
+   "0",
+   "0"
+  ],
+  "pair_stabilized": 1,
+  "words": 10
+ },
+ "runs4": {
+  "classes": 4028,
+  "explicit_families": 9,
+  "max_finite_ratios": [
+   "4/9",
+   "2/7",
+   "1/7",
+   "0",
+   "0",
+   "0"
+  ],
+  "pair_stabilized": 5,
+  "words": 1023
+ },
+ "switch": {
+  "classes": 4028,
+  "explicit_families": 0,
+  "max_finite_ratios": [
+   "7/9",
+   "0",
+   "0",
+   "0",
+   "0",
+   "0"
+  ],
+  "pair_stabilized": 1,
+  "words": 1023
+ },
+ "tail": {
+  "classes": 4028,
+  "explicit_families": 24,
+  "max_finite_ratios": [
+   "1/2",
+   "1/4",
+   "1/6",
+   "1/8",
+   "0",
+   "0"
+  ],
+  "pair_stabilized": 1,
+  "words": 1023
+ },
+ "unary": {
+  "classes": 60,
+  "explicit_families": 0,
+  "max_finite_ratios": [
+   "0",
+   "0",
+   "0",
+   "0",
+   "0",
+   "0"
+  ],
+  "pair_stabilized": 1,
+  "words": 10
+ }
+}

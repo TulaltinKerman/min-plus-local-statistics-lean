@@ -1,0 +1,233 @@
+Lean Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+===== Locality =====
+'A1.localIncrement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A1.score_telescopes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A1.localScore_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A1.cutManyNonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== MinPlus =====
+'A1.mpMul_assoc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A1.min_mul_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A1.wordCost_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+MinPlus.lean:265:18: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'A1.endpoint_cost_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A1.normalize_mul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A1.normalized_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A1.grid_normalize' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== StateSpace =====
+StateSpace.lean:33:0: warning: automatically included section variable(s) unused in theorem 'A1.finite_matrix_grid':
+  [Nonempty ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty ι] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'A1.finite_grid_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A1.finite_matrix_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A1.finite_normalizedClasses' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== Periodic =====
+'A1.rational_le_of_linear_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A1.PeriodApprox.cyclic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A1.PeriodApprox.homogeneous' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== Residual =====
+'A1.period_value_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A1.periodApproxOfFinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== MachinePeriod =====
+MachinePeriod.lean:37:0: warning: automatically included section variable(s) unused in theorem 'A1.shiftMat_zero':
+  [Fintype ι]
+  [Nonempty ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype ι] [Nonempty ι] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'A1.finite_normWord_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A1.equal_normWord_increment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A1.machinePeriod' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== Windows =====
+'A1.scoreFrom_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A1.equal_window_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A1.bounded_window_representation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A1.windowList_eq_blocksRec' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== Witness =====
+'A1.equal_loop_counts' depends on axioms: [propext]
+'A1.kAbelian_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== Defect =====
+'A1.loop_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A1.loop_abs_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A1.nonzero_defect_unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A1.bounded_representation_iff_suffixAdd' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== ClassDefect =====
+'A1.normWord_append_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A1.sameClass_period_diff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A1.defect_descends' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== FiniteDefects =====
+'A1.bounded_representatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A1.short_defect_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A1.defect_gap_uniform' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== DichotomyLower =====
+DichotomyLower.lean:9:0: warning: automatically included section variable(s) unused in theorem 'A1.not_suffixAdd_defect':
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq A] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+DichotomyLower.lean:22:0: warning: automatically included section variable(s) unused in theorem 'A1.PeriodApprox.empty':
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq A] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'A1.persistent_witness_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A1.persistent_gap_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== Upper =====
+Upper.lean:13:28: warning: `List.length_pos` has been deprecated: use `List.length_pos_iff` instead
+Upper.lean:9:5: warning: unused variable `h`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+Upper.lean:55:28: warning: `List.length_pos` has been deprecated: use `List.length_pos_iff` instead
+Upper.lean:42:56: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'A1.chunkScore_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A1.phaseTotal_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A1.phaseTotal_eq_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+Upper.lean:99:0: warning: automatically included section variable(s) unused in theorem 'A1.allBlocks_short_bound':
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq A] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+Upper.lean:134:0: warning: automatically included section variable(s) unused in theorem 'A1.headTotal_bound':
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq A] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+Upper.lean:175:19: warning: 'ring' tactic does nothing
+note: this linter can be disabled with `set_option linter.unusedTactic false`
+Upper.lean:175:19: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+'A1.allBlocks_full_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A1.phase_partition_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+Upper.lean:223:65: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+Upper.lean:230:62: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'A1.partition_full_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A1.factor_gap_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== Bounds =====
+Bounds.lean:34:0: warning: automatically included section variable(s) unused in theorem 'A1.common_machine_grid':
+  [Nonempty ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty ι] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+Bounds.lean:44:0: warning: automatically included section variable(s) unused in theorem 'A1.machine_magnitude':
+  [Nonempty ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty ι] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+Bounds.lean:51:0: warning: automatically included section variable(s) unused in theorem 'A1.bounds_of_abs':
+  [Fintype A]
+  [Fintype ι]
+  [Nonempty ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] [Fintype ι] [Nonempty ι] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+Bounds.lean:59:0: warning: automatically included section variable(s) unused in theorem 'A1.wordMat_magnitude':
+  [Fintype A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+Bounds.lean:97:0: warning: automatically included section variable(s) unused in theorem 'A1.vector_bound':
+  [Nonempty ι]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty ι] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+Bounds.lean:103:0: warning: automatically included section variable(s) unused in theorem 'A1.actual_endpoint_error':
+  [Fintype A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'A1.common_machine_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A1.actual_endpoint_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A1.machine_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== Main =====
+Main.lean:21:0: warning: automatically included section variable(s) unused in theorem 'A1.no_local_persistent':
+  [Fintype A]
+  [Nonempty A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Fintype A] [Nonempty A] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'A1.no_local_persistent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A1.rational_machine_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== Cutoff =====
+Cutoff.lean:9:0: warning: automatically included section variable(s) unused in theorem 'A1.bad_congr':
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq A] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+Cutoff.lean:17:0: warning: automatically included section variable(s) unused in theorem 'A1.bad_suffix':
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq A] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+Cutoff.lean:36:0: warning: automatically included section variable(s) unused in theorem 'A1.suffixAdd_of_no_bad':
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq A] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+Cutoff.lean:47:0: warning: automatically included section variable(s) unused in theorem 'A1.pump_class':
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq A] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'A1.finite_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Cutoff.lean:115:0: warning: automatically included section variable(s) unused in theorem 'A1.bad_prefix':
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq A] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'A1.finite_cutoff_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== Decision =====
+Decision.lean:7:0: warning: automatically included section variable(s) unused in theorem 'A1.minimal_rep_prefix_injective':
+  [DecidableEq A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [DecidableEq A] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'A1.short_representatives_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A1.suffixAdd_iff_bounded_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== Evaluation =====
+'A1.period_value_of_repeat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A1.bounded_period_repeat' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== Eigen =====
+'A1.orbitValue_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A1.orbitValue_repeat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A1.periodic_eigenvector' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== CycleGrid =====
+'A1.eigenvalue_grid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A1.period_grid_d' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== SharpGap =====
+SharpGap.lean:32:63: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+SharpGap.lean:32:76: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+SharpGap.lean:34:63: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+SharpGap.lean:34:76: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+SharpGap.lean:36:63: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+SharpGap.lean:36:76: warning: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
+note: this linter can be disabled with `set_option linter.unnecessarySeqFocus false`
+'A1.explicit_defect_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== SharpRate =====
+'A1.sharp_persistent_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== PaperA =====
+'A1.paperA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A1.fixed_order_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+===== Rate =====
+Rate.lean:46:0: warning: automatically included section variable(s) unused in theorem 'A1.rates_nonempty':
+  [Nonempty A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty A] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+Rate.lean:69:0: warning: automatically included section variable(s) unused in theorem 'A1.rate_lower':
+  [Nonempty A]
+consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
+  omit [Nonempty A] in theorem ...
+note: this linter can be disabled with `set_option linter.unusedSectionVars false`
+'A1.rate_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A1.rate_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A1.paperA_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+SUCCESS

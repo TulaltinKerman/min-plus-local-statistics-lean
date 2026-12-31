@@ -1,0 +1,425 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=23.5mm,bottom=24mm,headheight=15pt,headsep=13pt,footskip=26pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,fancyhdr,fontspec}
+\usepackage[unicode,colorlinks=true,linkcolor=ink,urlcolor=teal,bookmarksnumbered=true]{hyperref}
+\definecolor{ink}{HTML}{172F45}
+\definecolor{teal}{HTML}{0F6862}
+\definecolor{rust}{HTML}{984529}
+\definecolor{muted}{HTML}{486177}
+\definecolor{pale}{HTML}{EAF4F2}
+\definecolor{thin}{HTML}{B7CDCC}
+\setmainfont{lmroman10-regular.otf}[BoldFont=lmroman10-bold.otf,ItalicFont=lmroman10-italic.otf,BoldItalicFont=lmroman10-bolditalic.otf]
+\setsansfont{DejaVu Sans}
+\setmonofont{DejaVu Sans Mono}[Scale=0.83]
+\hypersetup{pdftitle={Local block statistics of rational min-plus automata with finite entries},pdfauthor={Tualatin Kerman (organizer); AI-generated mathematical research}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.9pt plus .6pt minus .3pt}
+\setlength{\abovedisplayskip}{5.5pt}
+\setlength{\belowdisplayskip}{5.5pt}
+\setlength{\abovedisplayshortskip}{4.4pt}
+\setlength{\belowdisplayshortskip}{4.4pt}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\fboxsep}{9pt}
+\newcommand{\labelx}[1]{{\small\sffamily\bfseries\color{teal}#1}}
+\newcommand{\hsec}[2]{\pdfbookmark[1]{#2}{ch#1}{\sffamily\bfseries\color{teal}\small #1\enspace / \enspace A1}\par\vspace{2pt}{\fontsize{17.8}{21}\selectfont\sffamily\bfseries\color{ink}#2\par}\vspace{2.5pt}}
+\newcommand{\tagx}[1]{{\sffamily\bfseries\color{teal}#1}\enspace}
+\newcommand{\panel}[1]{\par\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\setlength{\parskip}{4.5pt}#1}}\par}
+\newcommand{\note}[1]{{\small\color{muted}#1\par}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\pref}{\operatorname{pref}}
+\newcommand{\suf}{\operatorname{suf}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\di}{\Delta}
+\newcommand{\ph}{\varphi}
+\newcommand{\im}{\mathcal I}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\kk}{\mathcal K}
+\newcommand{\mone}{\mathbf{1}}
+\newcommand{\calC}{\mathcal C}
+\newcommand{\cmark}{{\color{teal}\hfill$\square$}}
+\newcommand{\citem}[3]{\par\noindent\hangindent=22pt\hangafter=1\makebox[22pt][l]{\labelx{[#1]}}\href{#2}{#3}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\small\color{teal}A1\enspace / \enspace LOCAL STATISTICS}
+\fancyhead[R]{\sffamily\small\color{muted}Min-plus automata\quad $\cdot$\quad Proof manuscript / Lean A}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}Public preprint v1.0\quad / \quad 31 December 2026\quad / \quad Unrefereed}
+\fancyfoot[R]{\sffamily\bfseries\color{teal}\thepage}
+\renewcommand{\headrulewidth}{.4pt}\renewcommand{\footrulewidth}{.35pt}
+\begin{document}\color{ink}\raggedbottom
+\pdfbookmark[1]{Main result}{ch1}
+{\fontsize{22.3}{26.5}\selectfont\sffamily\bfseries\color{ink}Local block statistics of rational\\ min-plus automata with finite entries\par}
+\vspace{4pt}
+\labelx{A fixed-machine dichotomy, an effective test and exact finite-order rates}
+
+\textbf{Question.} How much can optimal path cost vary between equal-length words with the same counts of every short contiguous factor? We show that a fixed machine either has a bounded-error finite-window representation or loses information at order exactly $1/k$ per letter. The distinction is decidable, with an explicit cutoff.
+
+\tagx{Setting}Let $\Sigma$ be a nonempty finite alphabet and $d\ge1$. A word $w=w_1\cdots w_n$ has cost
+\[
+ f(w)=\alpha\otimes M_{w_1}\otimes\cdots\otimes M_{w_n}\otimes\beta,
+ \qquad (P\otimes Q)_{ij}=\min_h(P_{ih}+Q_{hj}).
+\]
+All entries of the $d\times d$ letter matrices and the initial row and final column are finite rationals. There are no forbidden letter transitions. The empty product is the min-plus identity, so $f(\eps)=\min_i(\alpha_i+\beta_i)$. Matrix products below are min-plus products. Write $N_z(w)$ for the number of occurrences of $z$ in $w$, including overlaps. For $k\ge1$, write $u\sim_k v$ when $N_z(u)=N_z(v)$ for $1\le |z|\le k$. Put
+\[
+ F_k(n)=\max_{\substack{u,v\in\Sigma^n\\u\sim_k v}}|f(u)-f(v)|,\qquad
+ D_k=\limsup_{n\to\infty} F_k(n)/n.
+\]
+\panel{\textbf{Theorem A.} Exactly one of the following holds for this machine.
+\par\textbf{Local.} There exist $1\le K\le s$ and rational weights $\gamma_z$ such that for all words
+\[
+ \left| f(w)-\sum_{z\in\Sigma^K}\gamma_z N_z(w)\right|\le B_f
+\]
+for a finite constant $B_f$. The least such $K$ is computable.
+\par\textbf{Persistent.} For every $k\ge1$,
+\[
+ \frac{1}{2qd^3(k+s-2)}\ \le\ D_k\ \le\ \frac{C}{k}.
+\]
+Here $q$ clears the matrix denominators, $s$ counts normalized products including a formal unit, and $C$ is a one-cut bound. These are defined on pp.~2 and 4.}
+
+\textbf{Theorem B.} At every fixed $k$, $D_k$ is rational and $F_k(n)=nD_k+O_{f,k}(1)$. A single rational linear estimator of block counts attains the best possible asymptotic worst-case error $D_k/2$ per letter even among unrestricted estimators of the same statistics.
+
+\note{A1 is an independent mathematical project organized by Tualatin Kerman. The derivation, writing and cross-checks were performed by AI agents. Theorem A, including the explicit rate bounds and finite criterion, was checked in Lean 4.19.0. Theorem B and the numerical examples are paper/computational results, not Lean formalizations. No human peer review or priority claim is implied.}
+\newpage
+\hsec{02}{A uniform cut bound and periodic costs}
+Use $R$ for the largest oscillation of a column of a letter matrix (vary its initial state), and $T$ for the largest oscillation of a row (vary its final state). Let
+\[
+ C=\min(R,T),\quad H=\osc\alpha+\osc\beta,\quad
+ E=\max_i|\alpha_i|+\max_j|\beta_j|,\quad W=\max_{a,i,j}|M_a(i,j)|.
+\]
+Here $\osc$ is maximum minus minimum. For $w\ne\eps$, put $g(w)=\min_{ij} M_w(i,j)$, and set $g(\eps)=0$. For all $w$,
+\[
+ \min\alpha+\min\beta \ \le\ f(w)-g(w)\ \le\ \max\alpha+\max\beta .
+ \tag{1}
+\]
+The upper bound uses a path realizing $g$, and the lower bound applies to every path. Both hold for the empty word. Thus two cost differences computed with $f$ and $g$ differ by at most $H$.
+
+\tagx{Cut lemma}For arbitrary words $u,v$,
+\[
+ 0\le g(uv)-g(u)-g(v)\le C. \tag{2}
+\]
+Cutting a path proves the lower bound. If both words are nonempty, concatenate independent minimizers by changing just the last target of $u$ at cost at most $T$, or just the first source of $v$ at cost at most $R$. These changes are available because all entries are finite. Empty cuts give equality. In particular, no accessibility hypothesis on a distinguished start state is used.
+
+\tagx{Periodic cost}Define $\ph(\eps)=0$. For $t\ne\eps$, the following limit exists:
+\[
+ \ph(t)=\lim_{r\to\infty} f(t^r)/r
+ =\lim_{r\to\infty}g(t^r)/r
+ =\min_{\text{simple directed cycles } Z}\frac{\sum_{ij\in Z} M_t(i,j)}{|Z|}.
+ \tag{3}
+\]
+Loops count as cycles. Indeed $g(t^r)$ minimizes the weight of a length-$r$ walk with free endpoints in the graph of $M_t$. Removing cycles leaves a path with at most $d-1$ edges. For fixed $t$ its deviation from the minimum mean times its length is bounded, and every removed cycle has mean at least the minimum. Repeating a minimizing cycle and taking a final partial lap proves the reverse asymptotic bound. Equation (1) deals with the endpoints.
+
+It follows from (2), applied to powers, and from (3) that
+\[
+ g(t)\le\ph(t)\le g(t)+C,\quad
+ \ph(t^r)=r\ph(t),\quad \ph(xy)=\ph(yx). \tag{4}
+\]
+For the last identity apply (2) to $(xy)^r x=x(yx)^r$. The two power costs differ by at most $C$. Divide by $r$ and pass to the limit.
+
+\tagx{Arithmetic}Fix a positive integer $q$ with $qM_a(i,j)\in\mathbb Z$ for all letters and states. Each $\ph(t)$ is of the form $b/(q\ell)$ with $b\in\mathbb Z$, $1\le\ell\le d$. Hence
+\[
+ \di(t,u):=\ph(tu)-\ph(t)-\ph(u)\ne0
+ \quad\Longrightarrow\quad |\di(t,u)|\ge 1/(q d^3). \tag{5}
+\]
+The common denominator divides $q$ times the product of three cycle lengths. End vectors need no scaling for this bound.
+\newpage
+\hsec{03}{The same-suffix criterion}
+Fix $k\ge1$ and put $m=k-1$. Prefix and suffix of length zero mean $\eps$. If $n\ge m$, then equal counts through length $k$ imply equal prefixes and suffixes of length $m$. For $m>0$ this follows from
+\[
+ N_p(w)-\sum_a N_{pa}(w)={\bf1}_{p=\suf_m w}
+ \qquad(p\in\Sigma^m)
+\]
+and its left-extension analogue. Conversely the length-$k$ counts and a common prefix of length $m$ give all shorter counts by descending the left-extension identity [1]. If $n<m$, equivalence forces equality.
+
+\panel{\textbf{Lemma 1.} The following are equivalent for this $k$.
+\par (a) $D_k=0$.
+\par (b) $\di(t,u)=0$ for every $p\in\Sigma^m$ and $t,u\in\Sigma^*p$.
+\par (c) $f$ is a rational linear combination of length-$k$ counts up to a uniformly bounded error.}
+
+\tagx{(a) implies (b)}A nonzero defect requires $t,u$ both nonempty. For $r\ge1$, form
+\[
+ U_r=p(tu)^r,\qquad V_r=pt^ru^r. \tag{6}
+\]
+In the graph remembering the last $m$ letters, reading either $t$ or $u$ starting at $p$ returns to $p$. Each step records the new length-$k$ block. The two walks use each loop $r$ times, so their block counts coincide. Their prefix $p$ is common. For $m=0$ there is just one vertex. By (2) and (4), $g(U_r)$ differs from $g(p)+r\ph(tu)$ by at most $C$ and $g(V_r)$ differs from $g(p)+r\ph(t)+r\ph(u)$ by at most $2C$. Therefore
+\[
+ \left| f(U_r)-f(V_r)-r\di(t,u)\right|\le 3C+H,\quad
+ D_k\ge \frac{|\di(t,u)|}{|t|+|u|}. \tag{7}
+\]
+The latter uses the subsequence of lengths $m+r(|t|+|u|)$ with $k$ fixed.
+
+\tagx{(b) implies (c)}Fix an anchor $b\in\Sigma^m$. For $P$ ending in $p\in\Sigma^m$ and a letter $a$, apply (b) first at suffix $b$, rotate, and then apply (b) at suffix $p$:
+\[
+ \ph(Pb)+\ph(pab)=\ph(Pbpab)=\ph(bpabP)=\ph(bp)+\ph(abP).
+\]
+Rotating the last two terms gives $\ph(Pab)-\ph(Pb)=\gamma_{pa}$, where
+\[
+ \gamma_{pa}=\ph(pab)-\ph(pb).
+\]
+Thus for $|w|\ge m$, with $h=\pref_m w$, the count sum telescopes to $\ph(wb)-\ph(hb)$. For any word $x$, $\ph(xb)-g(x)-g(b)\in[0,2C]$. By (1), the uniform error is at most $E+mW+2C$. This also covers $|w|<m$, where the sum is zero. When $m=0$ any defect involving $\eps$ is zero, and $\gamma_a=\ph(a)$. No step assumes that a short loop spells its entire initial suffix.
+
+\tagx{(c) implies (a)}The count sums cancel on each equivalence class. Hence $F_k(n)$ is uniformly bounded. \cmark
+
+\newpage
+\hsec{04}{The upper bound and the finite monoid}
+\tagx{All orders at once}For $n\ge1$, take two equivalent words of length $n$. For each phase $i=0,\ldots,k-1$, place cuts at the internal positions $j\equiv i\bmod k$, with positions measured in letters from the left. Over all phases every internal position occurs exactly once. Every length-$k$ occurrence is a full piece exactly once, in the phase of its start boundary, including a start boundary at zero. Short pieces are boundary fragments of length at most $m$, so their costs coincide on the two words. If $n<k$ the words agree anyway.
+
+Sum the free-end costs of all pieces across all phases. This number is the same for the two words. For either word the difference between $kg(w)$ and that sum lies in $[0,C(n-1)]$ by (2). Subtract the bounds and use (1) to obtain
+\[
+ F_k(n)\le C(n-1)/k + H,\qquad D_k\le C/k. \tag{8}
+\]
+No factor two is needed because the cut error is one-sided.
+
+\tagx{Normalized classes}For a nonempty word $w$ let $[w]$ be the matrix $M_w$ minus $g(w)$ from every entry. Write $[\,\eps\,]=e$ for a separate formal unit. On
+\[
+ S=\{e\}\cup\{[w]:|w|>0\},\quad s=|S|,
+\]
+multiply two nonempty classes by min-plus multiplication followed by subtraction of the minimum entry. Adding a scalar to every entry of either factor simply adds that scalar to every product entry. Hence this is an associative monoid and $[uv]=[u][v]$. Keeping $e$ distinct is harmless even in dimension one.
+
+\tagx{Size}For $w\ne\eps$, changing the first state costs at most $R$, and changing the last state costs at most $T$. All normalized entries are in $[0,R+T]\cap q^{-1}\mathbb Z$. An alternative encoding uses $d-1$ differences down the first column from entry $(1,1)$, and $d(d-1)$ within-row differences from each row's first entry. These determine the class and give
+\[
+ s\ \le\ 1+(2qR+1)^{d-1}(2qT+1)^{d(d-1)}. \tag{9}
+\]
+This is the elementary finite-entry case of projective finiteness [2]. It may give a very large bound as the machine varies.
+
+\tagx{Defects descend to classes}For a normalized matrix $X$ put $\lambda(X)$ equal to its minimum cycle mean. If $X=[t]$, then $\ph(t)=g(t)+\lambda(X)$. For $X=[t]$, $Y=[u]$ with neither a unit, write $c(X,Y)=\min_{ij}(X\otimes Y)_{ij}$. Then
+\[
+ \delta(X,Y)=c(X,Y)+\lambda(XY)-\lambda(X)-\lambda(Y)=\di(t,u).
+ \tag{10}
+\]
+Set $\delta(e,Y)=\delta(X,e)=0$. In particular the defect does not depend on either representative. Breadth-first extension by letters enumerates $S$ with representatives of length at most $s-1$. It also gives an exact rational defect table.
+
+\note{\textbf{Check on constants.} For integer generators in $[-b,b]$, (9) gives $s-1\le(4b+1)^{d^2-1}$. One must separate the two endpoints. In the version of [3], Lemma 13, p.~19:11, the bound $|M_{ij}-M_{11}|\le2b$ for a product is too small as printed. For $b=1$, multiply the matrix with rows $(-1,-1),(1,1)$ by the one with both rows $(-1,1)$. The product has rows $(-2,0),(0,2)$ in either convention. Its corner difference is $4$. The counting bound itself survives by the encoding above.}
+
+\newpage
+\hsec{05}{Exact memory and a persistent witness}
+Call $z\in S$ \emph{bad} if $\delta(xz,yz)\ne0$ for some $x,y\in S$ and \emph{good} otherwise. For any word $p$, the classes of words ending in $p$ are exactly $S[p]$. By Lemma 1, $D_k=0$ if and only if every length-$m$ word has good class.
+
+\tagx{A two-sided ideal}If $cz$ is bad then $z$ is bad, since $Scz\subseteq Sz$. If $zc$ is bad then $z$ is also bad: rotating representatives in the three terms of the defect gives
+\[
+ \delta(xzc,yzc)=\delta(cxz,cyz).
+\]
+This includes the formal unit by reading its representative as $\eps$. Consequently every factor of a bad word is bad, and the good classes form a two-sided ideal (possibly empty).
+
+\tagx{Algorithm}Use the graph on bad classes with arrows $z\to[a]z$ whenever the target is bad, recording the prepended letter $a$. Every bad word gives a path from $e$ by reading it right to left. Conversely each such path of length $m$ spells a bad word of length $m$ in reverse order. Every bad class is reached in this way.
+\begin{itemize}\setlength{\itemsep}{3pt}
+\item If $e$ is good, the least local order is $K=1$.
+\item If $e$ is bad and the graph is acyclic, let $L$ be the maximum path length from $e$. The least order is $K=L+2$. There is at least one good class, since arbitrary lengths exist and an acyclic finite graph cannot contain paths of every length. Thus $L+1\le s-1$ and $K\le s$.
+\item If a cycle is reachable, following it indefinitely gives a bad word of every length. Then no finite order works.
+\end{itemize}
+The last case is also equivalent to a nonempty bad idempotent. Indeed, if a cycle prepends a nonempty word $v$ to a representative $p$, every $v^j p$ is bad, hence so is $v^j$. In a finite monoid some positive power of $[v]$ is idempotent: after eventual periodicity choose an exponent in the periodic tail divisible by the period. Conversely a bad idempotent represented by $v\ne\eps$ has arbitrarily long bad powers, hence bad factors of all lengths. The formal empty unit alone is not a certificate.
+
+\note{Once the multiplication and defect tables are available, checking all triples $(x,y,z)$ takes $O(s^3)$ table lookups. Longest paths in the acyclic case are elementary. These costs are measured in the explicit monoid, not polynomial bounds in the input bit length.}
+
+\tagx{Quantitative witness}For any order with $D_k>0$, take a bad word $p$ of length $m$. Choose witnessing $x,y$ and shortest representatives $X,Y$. Then $t=Xp$, $u=Yp$ are nonempty, even if $m=0$, and
+\[
+ |t|+|u|\le 2(m+s-1),\qquad
+ D_k\ \ge\ \frac{1}{2qd^3(k+s-2)}. \tag{11}
+\]
+This follows from (5), (7) and (10). In particular $c=1/(4qd^3)$ works in the persistent case for $k\ge\max(1,s-2)$. Even a fixed repetition count $r>qd^3(3C+H)$ in (6) certifies a nonzero finite gap with length $O_f(k)$. The asymptotic claim uses arbitrarily large $r$. Together with (8) and Lemma 1 this proves Theorem A. \cmark
+
+\newpage
+\hsec{06}{A paired circulation formula}
+We now fix $k$ and keep $m=k-1$. Make a finite deterministic graph on $S\times\Sigma^m$. An arc labelled $a$ out of $(z,p)$ goes to
+\[
+ (z[a],\suf_m(pa)).
+\]
+Its observed block is $pa$. Its weight is $c_e=g(ta)-g(t)$ for any representative $[t]=z$. For the formal unit take $t=\eps$. For a nonempty class this increment depends only on the normalized matrix and the actual letter matrix. In particular the increment includes any offset removed when normalizing the letter. Keep labelled parallel arcs distinct.
+
+\tagx{Arbitrary closed component}Choose any bottom strongly connected component $G$ of this graph. It is closed under every letter, so reading any $m$-letter word reaches a vertex with that suffix. For $m=0$ the suffix is always $\eps$. If the state component at the start of a path is $z=[t]$, the total weight when reading $w$ satisfies
+\[
+ c_z(w)=g(tw)-g(t)\ \in\ [g(w),g(w)+C] . \tag{12}
+\]
+The equality follows by telescoping, the bound from (2). We may therefore work in this component without supposing that its states are reached from the actual initial vector.
+
+Write $\mathcal E$ for its arcs, $\calC$ for its unit circulation polytope, and $\pi$ for projection to length-$k$ block frequencies:
+\[
+ \calC=\{x\in\R^{\mathcal E}_{\ge0}: \operatorname{div}x=0,\ \sum_e x_e=1\},
+ \qquad(\pi x)_v=\sum_{e:\,\mathrm{block}(e)=v}x_e.
+\]
+\panel{\textbf{Lemma 2.} For the rational linear program
+\[
+ L=\max\{c\cdot(x-y): x,y\in\calC,\ \pi x=\pi y\},
+\]
+one has $F_k(n)=nL+O_{f,k}(1)$. Hence the limsup in the definition of $D_k$ is a limit, equals $L$, and is independent of the chosen bottom component.}
+
+\tagx{Upper bound}Let $n\ge\max(m,1)$. Given $w\in\Sigma^n$, the nonempty fiber with suffix $\suf_m w$ is mapped into itself by reading $w$. The resulting finite map has a periodic point. Starting there, read $w^h$ for one period $h$ of the map. Dividing edge multiplicities by $nh$ yields a unit circulation of cost $\ph(w)/n$: repeat the closed walk and apply (12) and (3). Its projection is the normalized cyclic block count of $w$, with each position used once as a block end per copy.
+
+If $u\sim_k v$, these cyclic counts match. Internal blocks agree, and the wrap-around blocks use just the common prefix and suffix of length $m$, also when $n=m$. Thus $|\ph(u)-\ph(v)|\le nL$. Equations (1) and (4) give
+\[
+ F_k(n)\le nL+C+H. \tag{13}
+\]
+\newpage
+\hsec{07}{From matching frequencies to equal counts}
+\tagx{Lower bound for Lemma 2}The feasible polytope is nonempty (take $x=y$), compact and rational. Choose a rational optimal pair $x,y$ and a positive integer $N$ clearing their denominators. Choose once and for all an integral circulation $J$ positive on every edge. For instance, for each edge add the closed walk consisting of the edge and a path back to its source. Strong connectivity gives all such paths. Let $j=\sum_e J_e$.
+
+For each integer $r\ge1$, consider the two integer circulations
+\[
+ rNx+J,\qquad rNy+J. \tag{14}
+\]
+They have the same projection and mass $rN+j$. Both use every arc, hence admit Euler circuits starting at the same fixed vertex $(z,p)$ in $G$. Let $a_r,b_r$ be the two strings of labels. The difference of their graph weights is exactly $rNL$, since the common $J$ cancels.
+
+\panel{\textbf{Why the prefix matters.} Write $p$ before both label strings. Every length-$k$ block now corresponds to exactly one traversed edge. The texts have common prefix $p$, identical length-$k$ counts, and end in $p$. If a tour is shorter than $m$, it is the \emph{prefixed} word that ends in $p$. There is no requirement that the tour alone spell the whole suffix.}
+
+Append any common word $v$ of length less than $N$. Both tours have returned to $(z,p)$, so the appended graph weights agree and all newly formed blocks agree. Consequently $pa_r v\sim_k pb_r v$. Let $w$ be either $a_r v$ or $b_r v$. By (2) and (12),
+\[
+ \big|g(pw)-g(p)-c_z(w)\big|\le C.
+\]
+Hence the actual signed difference in $f$ is at least $rNL-2C-H$. For each $n\ge m+j+N$ choose $r=\lfloor(n-m-j)/N\rfloor$ and use the remainder as $|v|$. We obtain
+\[
+ F_k(n)\ \ge\ nL-(m+j+N-1)L-2C-H . \tag{15}
+\]
+Equations (13) and (15) prove Lemma 2 for every fixed $k$. \cmark
+
+\tagx{What is uniform}The cost of the added circulation is paid in length, not in the difference between the two objective values. This is why the proof gives an additive constant for all sufficiently large $n$, including lengths outside the natural sequence of tour multiples. The size of $G$, the common denominator $N$ and $j$ can grow with $k$. The lower bound (15) is not asserted to be uniform in $k$. The all-orders estimates in Theorem A use separate arguments.
+
+\note{Standard circulation polytopes and their relation to block frequencies are discussed in [8]. Exact simultaneous realization of the two projected integer flows is the additional step used here.}
+
+\newpage
+\hsec{08}{Best possible estimation from the statistics}
+For fixed $k$ an estimator may be any real function of the counts through length $k$. Those counts determine $n$. Let $e_k(n)$ denote the least worst-case error over words of length $n$. The largest fiber of possible costs, measured by diameter, gives
+\[
+ e_k(n)=F_k(n)/2. \tag{16}
+\]
+Indeed the endpoints of each fiber force half of its diameter, attained by their midpoint. We show that a single rational linear rule in length-$k$ counts attains the same asymptotic coefficient simultaneously at all lengths.
+
+\tagx{Finite-dimensional dual}Relax the equality $\pi x=\pi y$ with multiplier $\theta\in\R^{\Sigma^k}$. Linear programming duality gives
+\[
+ L=\min_{\theta}
+ \left[\max_{x\in\calC}(c-\pi^\top\theta)\cdot x
+       -\min_{x\in\calC}(c-\pi^\top\theta)\cdot x\right]. \tag{17}
+\]
+For clarity, write the two flows as convex combinations of normalized simple cycles, by subtracting positive cycles until the remaining flow is zero. In this finite simplex formulation the constraints are two unit masses and equality of the projected barycenters. The dual has one free price per block and two scalar upper bounds for the residual means and their negatives. Minimizing the sum of those bounds gives (17), with a rational minimizer by rational LP duality. No approximation or asymptotic duality theorem is needed.
+
+Because $\sum_v(\pi x)_v=1$, adding the midpoint of the two extrema to every coordinate of an optimal $\theta$ centers the interval. With this centered rational vector, every cycle has residual mean in $[-L/2,L/2]$ for
+\[
+ b_e=c_e-\theta_{\mathrm{block}(e)}.
+\]
+Every finite path of length $l$ has total residual of absolute value at most $lL/2+B$, for instance with $B=(|V(G)|-1)\max_e |b_e|$. Remove cycles and bound the remaining simple path.
+
+\tagx{Return to ordinary words}For $w=px$ with $|p|=m$, start at any vertex with suffix $p$ and read $x$. Its observed blocks are precisely those in $w$. Equations (1), (2) and (12) now give
+\[
+ \left| f(w)-\sum_{v\in\Sigma^k}\theta_v N_v(w)\right|
+ \le \tfrac12 (n-m)L+B+mW+C+E.
+\]
+Shorter words contribute only a bounded amount. Equations (15) and (16) give the matching lower coefficient for every estimator, proving Theorem B. \cmark
+
+\tagx{Certificate}To certify a candidate $L$, it suffices to provide a feasible rational pair with this value and rational weights $\theta$ such that both signs admit vertex potentials
+\[
+ \pm b_{u\to v}-L/2\le P_\pm(v)-P_\pm(u).
+\]
+Summing on cycles verifies the upper bound. Such potentials exist whenever no directed cycle has positive adjusted total, by taking maximal path weights from a virtual source. This is the rational check used in the accompanying code.
+\newpage
+\hsec{09}{A sharp two-state test and two boundaries}
+\tagx{Persistent example}Take the alphabet $\{A,B\}$ and use
+\[
+ M_A=\begin{pmatrix}1&0\\0&1\end{pmatrix},\quad
+ M_B=\begin{pmatrix}0&1\\1&2\end{pmatrix},\quad
+ \alpha=(0,1),\qquad \beta=(0,0)^\top .
+\]
+After reading a prefix the row is $(h,h+1)$ or $(h+1,h)$ according to whether its trailing run of $A$'s is even or odd. Multiplication by $M_A$ swaps these forms. Multiplication by $M_B$ resets to the even form, increasing $h$ by the preceding parity. Thus $f$ counts odd runs of $A$ immediately terminated by $B$, counting the initial run and excluding any unfinished tail.
+
+\panel{\textbf{Proposition 3.} For this single integral machine, $D_k=1/(k+1)$ for every $k\ge1$. Here $C=1$, so the universal bound (8) is asymptotically sharp, including its leading constant.}
+
+\textbf{Upper bound.} Write $w=A^{s_1}B\cdots A^{s_b}BA^{s_*}$, allowing zero run lengths. Let $m=k-1$. Multiplicities of terminated runs with $s_i<m$ are fixed by counts of $BA^{s_i}B$ and the possible initial short run, determined from the first $m$ letters. For $m=0$ there are no short runs. Thus the number $l$ of long terminated runs $s_i\ge m$ is fixed. Let $j$ of them have $s_i-m$ odd. The long-run contribution equals $j$ for $m$ even and $l-j$ otherwise. Since $0\le j\le\min(l,n-kl)$, the cost difference is bounded by
+\[
+ \min(l,n-kl)\le n/(k+1).
+\]
+\textbf{Lower bound.} Compare
+\[
+ U=(BA^m BA^{m+2})^r B,\qquad V=(BA^{m+1}BA^{m+1})^r B.
+\]
+They have length $2r(k+1)+1$. A window through order $k$ contains at most one $B$. Each internal $B$ has all possible positions within such a window, the two end $B$'s have matching contexts, and all remaining windows consist of $A$'s. The costs differ by $2r$ in absolute value. This proves the lower bound also for $k=1$. \cmark
+
+\tagx{Bounded need not mean exact}Keep $M_A,\alpha$ and take both rows of $M_B$ equal to $(0,1)$ and $\beta=(0,1)^\top$. The cost now equals the parity of the trailing run. Its distance from the zero estimator is at most one. The words $A^kBA^{k+1}$ and $A^{k+1}BA^k$ are $k$-equivalent, yet the costs differ by one, for every $k$.
+
+\tagx{Forbidden transitions can invalidate the dichotomy}Allow $+\infty$ off the diagonal. Take diagonals $(1,0)$ on $A$, $(0,1)$ on $B$, with zero end costs. Now $f(w)=\min(N_A,N_B)$ is always finite, and $D_1=0$. Any bounded-error length-$K$ rule must have zero weights on $A^K,B^K$ by pure powers. Its value on $A^nB^n$ is then bounded while the cost is $n$. Neither branch applies. The obstruction is already visible in (2): for $u=A^n,v=B^n$, the cut error is $n$.
+
+\newpage
+\hsec{10}{Every finite memory order can occur}
+\tagx{Family}For $\ell\ge2$, let $f_\ell(w)=N_{A^\ell}(w)$ over $\{A,B\}$. This is realizable with $\ell$ states and finite integer costs. The intended state before a letter is the current run length of $A$, capped at $\ell-1$. The intended transition $\tau(i,A)$ increments with that cap, and $\tau(i,B)=0$. Use
+\[
+ b(i,a)={\bf1}_{i=\ell-1,\ a=A},\qquad
+ M_a(i,j)=b(i,a)+\ell{\bf1}_{j\ne\tau(i,a)}.
+\]
+Take $\alpha_i=\ell{\bf1}_{i\ne0}$ and $\beta_i=0$. The intended path reads the occurrence count. To see why it is optimal, call a wrong initial state or a wrong target a deviation. After any $\ell-1$ successive intended transitions the current state is determined by those letters alone. Assign any altered charge to the most recent strictly preceding deviation, counting the initial choice as time zero. Each deviation can therefore affect the charges $b$ at no more than the next $\ell-1$ positions (the first $\ell-1$ for an initial deviation). Overlapping intervals only reduce the union. The possible saving is smaller than the penalty whenever there is a deviation.
+
+\panel{\textbf{Proposition 4.} For this family
+\[
+ D_k(f_\ell)=\frac{(\ell-k)_+}{\ell},\qquad K_{\min}=\ell.
+\]
+Here $(x)_+=\max(x,0)$. The alphabet is fixed. Each value of $\ell$ defines one machine for all orders $k$.}
+
+\textbf{Proof.} For $k\ge\ell$ the needed count is given. Suppose $1\le k<\ell$. Fix $c=N_{A^k}(w)$. For each of the $r$ maximal $A$-runs of length at least $k$, write $c_i$ for its number of $A^k$ windows. Then $c=\sum_i c_i$, and
+\[
+ c-f_\ell(w)=\sum_i\min(c_i,\ell-k)\ \in\ [0,\min(c,(\ell-k)r)].
+\]
+Those runs use $c+(k-1)r$ letters, with at least $r-1$ separators. Thus $n\ge c+kr-1$ if $r>0$. Hence $r\le(n+1-c)/k$ even if $r=0$. For two equivalent words their common $c$ bounds the cost difference by
+\[
+ \min\{c,(\ell-k)(n+1-c)/k\}\ \le\ (\ell-k)(n+1)/\ell .
+\]
+For the reverse direction, take $h\ge1$ and compare
+\[
+ (BA^{\ell-1})^h B
+ \quad\text{and}\quad
+ BA^{h(\ell-k)+k-1}(BA^{k-1})^{h-1}B .
+\]
+Both have length $h\ell+1$ and $h+1$ occurrences of $B$, with gaps of at least $k-1$ letters $A$ and common endpoint letters $B$. For every window length from $1$ to $k$, each internal $B$ occurs once per possible offset and each endpoint $B$ occurs in just one window. As on p.~9 this gives $k$-equivalence. The respective costs are $0$ and $(h-1)(\ell-k)$. Passing to the limit proves the result. \cmark
+
+\note{This shows that the memory cutoff cannot be bounded by a universal constant. It does not establish sharpness of the bound $K\le s$ in terms of the size of the projective monoid. The accompanying instance \texttt{runs4} takes $\ell=4$.}
+\newpage
+\hsec{11}{Certificates and scope of the computations}
+\tagx{Protocol}The distribution includes the eight complete input records, normalized classes and representatives, the defect witnesses, the least finite orders or bad idempotents, and both sides of each flow certificate. All claims in the table are for those inputs. The infinite statements on pp.~9--10 follow from proofs, independently of the computations.
+
+\begin{center}
+\small\setlength{\tabcolsep}{5pt}\renewcommand{\arraystretch}{1.28}
+\begin{tabular}{@{}lrrrcrrrrrr@{}}
+\toprule
+Input & $d$ & $s$ & bad & $K$ & $D_1$ & $D_2$ & $D_3$ & $D_4$ & $D_5$ & $D_6$\\
+\midrule
+\texttt{odd} &2&7&3&$\infty$&$1/2$&$1/3$&$1/4$&$1/5$&$1/6$&$1/7$\\
+\texttt{tail} &2&5&0&1&0&0&0&0&0&0\\
+\texttt{switch} &2&5&1&2&1&0&0&0&0&0\\
+\texttt{runs4} &4&29&3&4&$3/4$&$1/2$&$1/4$&0&0&0\\
+\texttt{frac} &2&7&3&$\infty$&$1/6$&$1/9$&$1/12$&$1/15$&$1/18$&$1/21$\\
+\texttt{mixed} &2&86&46&$\infty$&$3/8$&$3/10$&$1/4$&$3/14$&$3/16$&$1/6$\\
+\texttt{one} &1&2&0&1&0&0&0&0&0&0\\
+\texttt{unary} &2&3&0&1&0&0&0&0&0&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+\note{The bad-class count includes the formal unit if bad. $K=\infty$ denotes no finite order. The case \texttt{frac} equals $f_{\rm odd}/3-2N_A/5+N_B/7$ by telescoping a state potential. Thus the negative costs and new end vectors preserve all diameters up to the factor $1/3$.}
+
+\tagx{Exact checking}On Python 3.10 or later, run \texttt{python3 -B verify.py} and \texttt{python3 -B binary.py} in the unzipped folder. The checker uses integer and rational arithmetic to verify flows, dual potentials, integrated tours, scalar gains and class decisions. SciPy is used only for the optional search for candidates. No solver status or floating-point objective is accepted as a proof.
+
+The first script also checks the descending sets of pairs of product classes with a common suffix of length $m$. Start with $S^2$ and extend both components by the same letter. This is an independent recurrence for the order cutoff. Direct vector evaluation checks 6,158 input-word pairs of lengths 0 through 9 and 24,288 equivalence classes counted separately by machine, length and order.
+
+\tagx{Separate row test}For all 256 ordered pairs of binary $2\times2$ letter matrices, the second script normalizes \emph{rows} starting with $(0,0)$ and takes their product with the suffix graph. On a bottom component it solves
+\[
+ c_{u\to v}=\theta_{\mathrm{block}}+P(v)-P(u)
+\]
+by exact elimination. The normalized row gives path costs within a bounded amount of $g$ because its entries are bounded. A solution telescopes. Conversely, bounded error forces zero residual on every cycle by repetition, which yields a potential by closing paths to a common root. The orders $1$ through $5$ gave 1,280 agreements. The full monoid test classifies 184 machines at $K=1$, 12 at $K=2$ and 60 as persistent. A five-order sample alone could not certify persistence.
+
+\note{One reproducible check on the test harness is the single-state unary input at $k=6$. Its integral tour has length three while $m=5$. Requiring the tour alone to end in the entire suffix would reject a valid circuit. The checker tests the prefixed word.}
+\newpage
+\hsec{12}{Relation to earlier work}
+\tagx{Scope of the search}The checks covered factor-count equivalence, projective semigroups, bounded differences of counting functions, periodic tests for almost additive potentials, and graph circulation descriptions of block frequencies. These are selected primary sources. The result to compare is the combination of Lemma 1, the bad-class test, the quantitative obstruction (11) and simultaneous exact realization in Lemma 2.
+
+\citem{1}{https://arxiv.org/abs/1301.5104}{J. Karhumäki, A. Saarela and L. Q. Zamboni. On a generalization of Abelian equivalence and complexity of infinite words.} Lemma 2.3 in the preprint gives the endpoint characterization used on p.~3. \href{https://doi.org/10.1016/j.jcta.2013.08.008}{JCTA, 2013.}
+
+\citem{2}{https://www.cmap.polytechnique.fr/~gaubert/PAPERS/IEEE-TAC-93-172-preprint.pdf}{S. Gaubert. Performance Evaluation of (max,+) Automata.} Theorem 3 and Corollary 2 in the author manuscript cover projective finiteness and determinization. Change signs for min-plus. The finite-entry hypothesis gives primitivity in one step. \href{https://doi.org/10.1109/9.478227}{IEEE TAC, 1995.}
+
+\citem{3}{https://doi.org/10.4230/LIPIcs.MFCS.2017.19}{L. Daviaud, P. Guillon and G. Merlet. Comparison of Max-Plus Automata and Joint Spectral Radius of Tropical Matrices.} MFCS 2017, especially the finite-entry algorithms. Our counting estimate (9) uses separate row and column differences.
+
+\citem{4}{https://arxiv.org/abs/1508.03166}{T. Hartnick and A. Talambutsa. Relations between counting functions on free groups and free monoids.} Appendix A, especially Theorem A.6, relates given count sums modulo bounded functions to cyclic counts.
+
+\citem{5}{https://arxiv.org/abs/2109.14947}{T. Hartnick and A. Talambutsa. Efficient computations with counting functions on free groups and free monoids.} Corollary 3.3 treats the equivalence of two given count representations. Here neither weights nor memory are given.
+
+\citem{6}{https://arxiv.org/abs/2307.11322}{C. E. Holanda and E. Santana. A Livšic-type theorem and some regularity properties for nonadditive sequences of potentials.} Theorem 5 gives a periodic test for boundedness under its closing, density and variation hypotheses. It is useful once a comparison potential is specified.
+
+\citem{7}{https://doi.org/10.1007/s00220-020-03780-7}{N. Cuneo. Additive, almost additive and asymptotically additive potential sequences are equivalent.} Theorem 1.2 gives a continuous additive potential at sublinear error. Finite memory and a uniform bounded remainder are stronger requirements here.
+
+\citem{8}{https://arxiv.org/abs/1501.00961}{J. Bochi and Y. Zhang. Ergodic optimization of prevalent super-continuous functions.} Propositions 3.2 and 3.5 treat simple-cycle extreme points and block-frequency polytopes. The paired integer tour construction on p.~7 enforces exact equality of observed counts.
+
+\citem{9}{https://arxiv.org/abs/1407.0381}{Y. Wu and P. Yang. Minimax rates of entropy estimation on large alphabets via best polynomial approximation.} Appendix E illustrates the matching-moments duality behind the factor two. The finite LP argument here is elementary.
+
+\note{No direct statement of the full dichotomy was identified in these sources. This does not establish novelty. A missing transition can destroy the result (p.~9). The argument makes no classification claim for general irrational matrices or for machines that vary with $k$.}
+\end{document}

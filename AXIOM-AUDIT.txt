@@ -1,0 +1,15 @@
+Lean Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+===== Audit =====
+'A1.rational_machine_dichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A1.paperA' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A1.paperA_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A1.fixed_order_criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A1.finite_cutoff_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A1.suffixAdd_iff_bounded_test' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A1.bounded_period_repeat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A1.period_value_of_repeat' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A1.period_grid_d' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A1.explicit_defect_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A1.sharp_persistent_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'A1.factor_gap_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+SUCCESS
